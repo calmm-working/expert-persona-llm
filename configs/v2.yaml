@@ -1,0 +1,29 @@
+# V2: Hybrid retrieval (BM25 + vector RRF), full persona prompt + few-shot, retrieval guardrail.
+version: v2
+description: "Hybrid BM25+vector RRF retrieval, full persona YAML + few-shots, guardrail enabled"
+
+chunking:
+  max_chars: 1500
+  overlap_chars: 200
+
+retrieval:
+  store: hybrid          # chroma | hybrid | lightrag
+  k: 5
+  rrf_k: 60
+  vector_weight: 0.5
+  bm25_weight: 0.5
+  year_filter: false
+  query_rewrite: false
+
+persona:
+  mode: full             # full = toàn bộ YAML + few-shot
+
+guardrail:
+  enabled: true
+  min_score: 0.60        # tuned on eval/dev_set.jsonl (trap_refusal=1.00, false_refusal=0.00)
+  validate_citations: true
+
+generation:
+  model_env: GEN_MODEL
+  temperature: 0.0
+  max_context_chars: 9000

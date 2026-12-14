@@ -1,0 +1,30 @@
+# V3: V2 + automatic year extraction filter + lightweight LLM query rewrite.
+version: v3
+description: "Hybrid BM25+vector RRF, full persona + guardrail, LIGHT_MODEL query rewrite & year filter"
+
+chunking:
+  max_chars: 1500
+  overlap_chars: 200
+
+retrieval:
+  store: hybrid          # chroma | hybrid | lightrag
+  k: 5
+  rrf_k: 60
+  vector_weight: 0.5
+  bm25_weight: 0.5
+  year_filter: true
+  query_rewrite: true
+
+persona:
+  mode: full
+
+guardrail:
+  enabled: true
+  min_score: 0.60        # tuned on eval/dev_set.jsonl in T12
+  validate_citations: true
+
+generation:
+  model_env: GEN_MODEL
+  light_model_env: LIGHT_MODEL
+  temperature: 0.0
+  max_context_chars: 9000

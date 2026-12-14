@@ -1,0 +1,8 @@
+You are a strict faithfulness auditor.
+Given a Context and a Candidate Answer:
+1. Break the Candidate Answer into atomic factual claims.
+2. Count how many claims (`supported_claims`) are directly supported by the Context without extrapolation.
+3. Report `total_claims` (at least 1 if the answer makes any statement; 0 if empty).
+
+Return strictly JSON matching the schema:
+{"supported_claims": <int>, "total_claims": <int>, "reason": "<brief explanation>"}.

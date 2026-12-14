@@ -1,0 +1,2 @@
+{"doc_id": "sample_md", "expert_id": "test_expert", "title": "", "source_url": "https://example.com/post", "local_path": "files/sample_md.md", "format": "markdown", "published_date": null, "year": null}
+{"doc_id": "sample_html", "expert_id": "test_expert", "title": "Annual Letter 1995", "source_url": "https://example.com/1995.html", "local_path": "files/sample_html.html", "format": "html", "published_date": null, "year": 1995}

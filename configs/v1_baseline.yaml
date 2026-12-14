@@ -1,0 +1,26 @@
+# V1 baseline = Naive RAG. Các version sau tạo file mới (v2.yaml, v3.yaml...), không sửa file này.
+version: v1_baseline
+description: "Naive vector RAG, minimal persona prompt, no guardrail"
+
+chunking:
+  max_chars: 1500
+  overlap_chars: 200
+
+retrieval:
+  store: chroma          # chroma | hybrid | lightrag
+  k: 5
+  year_filter: false
+  query_rewrite: false
+
+persona:
+  mode: minimal          # minimal = 1 câu "You are <display_name>"; full = toàn bộ YAML + few-shot
+
+guardrail:
+  enabled: false
+  min_score: 0.0
+  validate_citations: true   # vẫn đo citation_validity, chỉ không chặn
+
+generation:
+  model_env: GEN_MODEL
+  temperature: 0.0
+  max_context_chars: 9000

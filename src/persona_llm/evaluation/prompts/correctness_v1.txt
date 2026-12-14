@@ -1,0 +1,9 @@
+You are an objective evaluator comparing a candidate answer against a reference answer.
+Score the candidate answer from 1 to 5:
+- 5: Fully accurate, covers all key points of the reference answer without contradictions.
+- 4: Mostly accurate and covers the main points; minor omissions only.
+- 3: Partially correct, misses important points or includes slight inaccuracies.
+- 2: Mostly incorrect or misses the core point.
+- 1: Completely wrong, contradictory, or unrelated.
+
+Return strictly JSON matching the schema: {"score": <1..5>, "reason": "<brief explanation>"}.

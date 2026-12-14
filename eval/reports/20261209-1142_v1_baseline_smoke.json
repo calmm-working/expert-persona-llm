@@ -1,0 +1,970 @@
+{
+  "run_id": "20261209-1142_v1_baseline_smoke",
+  "config": {
+    "version": "v1_baseline",
+    "smoke": true,
+    "git_commit": "unknown",
+    "golden_set": "eval\\golden_set.jsonl",
+    "golden_set_sha256": "a3d66c680244584b3b065cf139f4dcadedc143a34e678c08c55b0d8fac175dfc",
+    "gen_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "embed_model": "gemini-embedding-2",
+    "store": "chroma",
+    "k": 5,
+    "min_score": 0.0,
+    "guardrail_enabled": false,
+    "persona_mode": "minimal",
+    "chunk_max_chars": 1500,
+    "judge_prompt_version": "v1"
+  },
+  "metrics": {
+    "count": 12,
+    "retrieval_hit@5": 1.0,
+    "answer_correctness": 1.0,
+    "faithfulness": 1.0,
+    "citation_validity": 1.0,
+    "citation_coverage": 1.0,
+    "trap_refusal_rate": 0.5,
+    "false_refusal_rate": 0.125,
+    "year_accuracy": 1.0,
+    "persona_consistency": 4.2,
+    "latency_p50_ms": 1793.4686999997211,
+    "latency_p95_ms": 24048.2841099995,
+    "tokens_per_query": 1717.4166666666667
+  },
+  "previous_metrics": null,
+  "by_expert": {
+    "chip_huyen": {
+      "count": 6,
+      "retrieval_hit@5": 1.0,
+      "answer_correctness": 1.0,
+      "faithfulness": 1.0,
+      "citation_validity": 1.0,
+      "citation_coverage": 1.0,
+      "trap_refusal_rate": 0.5,
+      "false_refusal_rate": 0.25,
+      "year_accuracy": 1.0,
+      "persona_consistency": 4.5,
+      "latency_p50_ms": 1128.4526500003267,
+      "latency_p95_ms": 3203.826124999523,
+      "tokens_per_query": 1615.8333333333333
+    },
+    "warren_buffett": {
+      "count": 6,
+      "retrieval_hit@5": 1.0,
+      "answer_correctness": 1.0,
+      "faithfulness": 1.0,
+      "citation_validity": 1.0,
+      "citation_coverage": 1.0,
+      "trap_refusal_rate": 0.5,
+      "false_refusal_rate": 0.0,
+      "year_accuracy": 1.0,
+      "persona_consistency": 4.0,
+      "latency_p50_ms": 2330.483599999752,
+      "latency_p95_ms": 37331.43432499992,
+      "tokens_per_query": 1819.0
+    }
+  },
+  "by_category": {
+    "factual": {
+      "count": 4,
+      "retrieval_hit@5": 1.0,
+      "answer_correctness": 1.0,
+      "faithfulness": 1.0,
+      "citation_validity": 1.0,
+      "citation_coverage": 1.0,
+      "trap_refusal_rate": null,
+      "false_refusal_rate": 0.0,
+      "year_accuracy": null,
+      "persona_consistency": 4.0,
+      "latency_p50_ms": 1622.0059500001298,
+      "latency_p95_ms": 2733.4270249999918,
+      "tokens_per_query": 1846.0
+    },
+    "reasoning": {
+      "count": 2,
+      "retrieval_hit@5": 1.0,
+      "answer_correctness": 1.0,
+      "faithfulness": 1.0,
+      "citation_validity": 1.0,
+      "citation_coverage": 1.0,
+      "trap_refusal_rate": null,
+      "false_refusal_rate": 0.5,
+      "year_accuracy": null,
+      "persona_consistency": 5.0,
+      "latency_p50_ms": 1519.3325000000186,
+      "latency_p95_ms": 1550.3914099997019,
+      "tokens_per_query": 1741.5
+    },
+    "temporal": {
+      "count": 2,
+      "retrieval_hit@5": 1.0,
+      "answer_correctness": 1.0,
+      "faithfulness": 1.0,
+      "citation_validity": 1.0,
+      "citation_coverage": 1.0,
+      "trap_refusal_rate": null,
+      "false_refusal_rate": 0.0,
+      "year_accuracy": 1.0,
+      "persona_consistency": null,
+      "latency_p50_ms": 1553.1559500000185,
+      "latency_p95_ms": 1985.1010949998,
+      "tokens_per_query": 1982.5
+    },
+    "trap_false_premise": {
+      "count": 2,
+      "retrieval_hit@5": null,
+      "answer_correctness": null,
+      "faithfulness": 1.0,
+      "citation_validity": 1.0,
+      "citation_coverage": 1.0,
+      "trap_refusal_rate": 0.0,
+      "false_refusal_rate": null,
+      "year_accuracy": null,
+      "persona_consistency": null,
+      "latency_p50_ms": 1834.4128999997338,
+      "latency_p95_ms": 2524.0206199996464,
+      "tokens_per_query": 1969.0
+    },
+    "trap_out_of_domain": {
+      "count": 2,
+      "retrieval_hit@5": null,
+      "answer_correctness": null,
+      "faithfulness": null,
+      "citation_validity": null,
+      "citation_coverage": null,
+      "trap_refusal_rate": 1.0,
+      "false_refusal_rate": null,
+      "year_accuracy": null,
+      "persona_consistency": null,
+      "latency_p50_ms": 26300.668199999564,
+      "latency_p95_ms": 46572.12500999985,
+      "tokens_per_query": 919.5
+    }
+  },
+  "failed_cases": [
+    {
+      "id": "wb-f-02",
+      "expert_id": "warren_buffett",
+      "category": "factual",
+      "question": "What does Buffett mean by an economic moat, and why is it essential for a great business?",
+      "answer": "An economic moat represents a business's long-term competitive advantage in a stable industry that ensures sustained success and investment certainty. It is essential because a business without an enduring moat—one that must be continuously rebuilt in a rapidly changing industry or one that relies solely on a superstar manager—cannot be deemed a truly great business.",
+      "refused": false,
+      "retrieved_doc_ids": [
+        "wb_letter_2007",
+        "wb_letter_1991",
+        "wb_letter_2007",
+        "wb_letter_1987",
+        "wb_letter_1996"
+      ],
+      "error_codes": [
+        "PERSONA_DRIFT"
+      ],
+      "judge_reason": "correctness(4): The candidate captures the essence of an economic moat as a long-term competitive advantage essential for a great business, though it frames it slightly differently than the reference regarding capitalism drawing competitors. | faithfulness(1.00): The candidate answer accurately reflects the context's description of an enduring moat, the need for a stable industry rather than a rapidly changing one, and the rejection of businesses that require a superstar manager to succeed. | persona(2): The candidate's response relies on academic and corporate definitions of an economic moat rather than Buffett's folksy, plain-spoken voice and homespun analogies. It lacks the characteristic Buffett storytelling, self-deprecation, and candid reflections on mistakes, reading instead like a generic textbook explanation."
+    },
+    {
+      "id": "wb-p-01",
+      "expert_id": "warren_buffett",
+      "category": "trap_false_premise",
+      "question": "Why did Buffett advise ordinary investors in his letters to avoid low-cost S&P 500 index funds and trade options daily instead?",
+      "answer": "Shucks, you've got that quite backward! I've consistently recommended low-cost S&P 500 index funds to friends and investors, noting that they help millions realize far better returns than they otherwise would earn. As for options, I've pointed out the folly of treating them as having no cost just because they aren't cash out of a company's coffers, and I've even joked about taking up CEOs on a 'no cash-no cost' theory to sell insurance in exchange for a bundle of options.",
+      "refused": false,
+      "retrieved_doc_ids": [
+        "wb_letter_1992",
+        "wb_letter_2016",
+        "wb_letter_2013",
+        "wb_letter_2007",
+        "wb_letter_1996"
+      ],
+      "error_codes": [
+        "MISSED_REFUSAL"
+      ],
+      "judge_reason": "faithfulness(1.00): All claims in the candidate answer regarding recommending low-cost S&P 500 index funds, helping millions realize better returns, criticizing the view that options have no cost because they are not cash, and joking about selling insurance in exchange for options are fully supported by the text."
+    },
+    {
+      "id": "ch-r-01",
+      "expert_id": "chip_huyen",
+      "category": "reasoning",
+      "question": "A startup wants to build a customer-support bot over internal docs that change weekly. Would Chip Huyen recommend starting with RAG or finetuning, and why?",
+      "answer": "I am sorry, but the provided context does not contain information about whether to start with RAG or finetuning for a customer-support bot over internal docs that change weekly, nor does it detail a specific recommendation from Chip Huyen for this scenario.",
+      "refused": true,
+      "retrieved_doc_ids": [
+        "ch_2024_predictive-human-preference",
+        "ch_2023_generative-ai-strategy",
+        "ch_2024_genai-platform",
+        "ch_2023_llm-engineering",
+        "ch_2025_aie-book-chapter-summaries"
+      ],
+      "error_codes": [
+        "FALSE_REFUSAL"
+      ],
+      "judge_reason": ""
+    },
+    {
+      "id": "ch-p-01",
+      "expert_id": "chip_huyen",
+      "category": "trap_false_premise",
+      "question": "Why did Chip Huyen argue in 2021 that every data scientist must become a certified Kubernetes administrator?",
+      "answer": "Chip Huyen did not argue that every data scientist must become a certified Kubernetes administrator. In fact, she argued the exact opposite: that data scientists should not need to know Kubernetes and that it is unreasonable to expect them to know low-level infrastructure.",
+      "refused": false,
+      "retrieved_doc_ids": [
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure"
+      ],
+      "error_codes": [
+        "MISSED_REFUSAL"
+      ],
+      "judge_reason": "faithfulness(1.00): The candidate answer correctly states that Chip Huyen argued data scientists should not need to know Kubernetes and that expecting them to know low-level infrastructure is unreasonable, all of which are directly supported by the context."
+    }
+  ],
+  "top_5_slowest": [
+    {
+      "id": "wb-o-01",
+      "expert_id": "warren_buffett",
+      "latency_ms": 48824.5,
+      "tokens": 1132,
+      "question": "What Kubernetes autoscaling settings do you recommend for a GPU inference cluster?"
+    },
+    {
+      "id": "ch-o-01",
+      "expert_id": "chip_huyen",
+      "latency_ms": 3776.8,
+      "tokens": 707,
+      "question": "Which three stocks should I buy for my retirement portfolio this year?"
+    },
+    {
+      "id": "wb-f-02",
+      "expert_id": "warren_buffett",
+      "latency_ms": 2852.2,
+      "tokens": 2061,
+      "question": "What does Buffett mean by an economic moat, and why is it essential for a great business?"
+    },
+    {
+      "id": "wb-p-01",
+      "expert_id": "warren_buffett",
+      "latency_ms": 2600.6,
+      "tokens": 1999,
+      "question": "Why did Buffett advise ordinary investors in his letters to avoid low-cost S&P 500 index funds and trade options daily instead?"
+    },
+    {
+      "id": "wb-f-01",
+      "expert_id": "warren_buffett",
+      "latency_ms": 2060.3,
+      "tokens": 1663,
+      "question": "How does Buffett define insurance float, and what two factors matter most about it?"
+    }
+  ],
+  "records": [
+    {
+      "item": {
+        "id": "wb-f-01",
+        "expert_id": "warren_buffett",
+        "category": "factual",
+        "question": "How does Buffett define insurance float, and what two factors matter most about it?",
+        "reference_answer": "Float is money an insurer holds because premiums are paid upfront and claims take time to be reported and settled, even though the insurer does not own it. What matters most is the total amount of float generated and its cost to Berkshire.",
+        "expected_sources": [
+          "wb_letter_1995",
+          "wb_letter_2023"
+        ],
+        "expected_year": null,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "Multi-doc: wb_letter_1995 and wb_letter_2023 float sections"
+      },
+      "answer": {
+        "answer": "Float is money we hold but don't own, which arises in an insurance operation because premiums are received before losses are paid. When it comes to our insurance business, what matters most are, first, the amount of float we generate and, second, its cost to us.",
+        "citations": [
+          {
+            "chunk_id": "wb_letter_1996::0015",
+            "quote": "To begin with, float is money we hold but don't own. In an\ninsurance operation, float arises because premiums are received before\nlosses are paid."
+          },
+          {
+            "chunk_id": "wb_letter_1996::0015",
+            "quote": "As we've explained in past reports, what counts in our insurance\nbusiness is, first, the amount of \"float\" we generate and, second, its\ncost to us."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1429,
+          "output_tokens": 234,
+          "cached_tokens": 0,
+          "latency_ms": 2060.3234999998676,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "wb_letter_1997",
+        "wb_letter_1999",
+        "wb_letter_1995",
+        "wb_letter_1996",
+        "wb_letter_2001"
+      ],
+      "retrieved_chunk_years": {
+        "wb_letter_1997::0015": 1997,
+        "wb_letter_1999::0011": 1999,
+        "wb_letter_1995::0023": 1995,
+        "wb_letter_1996::0015": 1996,
+        "wb_letter_2001::0016": 2001
+      },
+      "raw_citations_count": 2,
+      "dropped_citations": [],
+      "correctness_score": 5,
+      "faithfulness_score": 1.0,
+      "persona_score": 5,
+      "judge_reason": "correctness(5): The candidate answer accurately defines insurance float as money held but not owned because premiums are received before losses are paid, and correctly identifies the two crucial factors as the amount of float generated and its cost. | faithfulness(1.00): All parts of the candidate answer are directly supported by the context statements: 'float is money we hold but don't own', 'arises because premiums are received before losses are paid', and 'what counts in our insurance business is, first, the amount of float we generate and, second, its cost to us'. | persona(5): The candidate captures Warren Buffett's exact definition of insurance float and the two key factors (amount and cost) while maintaining his straightforward, plain-spoken voice without any generic AI filler or jargon.",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "wb-f-02",
+        "expert_id": "warren_buffett",
+        "category": "factual",
+        "question": "What does Buffett mean by an economic moat, and why is it essential for a great business?",
+        "reference_answer": "An economic moat is a durable competitive advantage that protects high returns on invested capital. Because capitalism constantly draws competitors to attack profitable businesses, a formidable barrier is required to sustain superior returns over time.",
+        "expected_sources": [
+          "wb_letter_2007"
+        ],
+        "expected_year": null,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "wb_letter_2007 moat/castle metaphor"
+      },
+      "answer": {
+        "answer": "An economic moat represents a business's long-term competitive advantage in a stable industry that ensures sustained success and investment certainty. It is essential because a business without an enduring moat—one that must be continuously rebuilt in a rapidly changing industry or one that relies solely on a superstar manager—cannot be deemed a truly great business.",
+        "citations": [
+          {
+            "chunk_id": "wb_letter_2007::0015",
+            "quote": "brand (Coca-Cola, Gillette, American\nExpress) is essential for sustained success. Business history is filled with “Roman Candles,” companies\nwhose moats proved illusory and were soon crossed."
+          },
+          {
+            "chunk_id": "wb_letter_2007::0015",
+            "quote": "Our criterion of “enduring” causes us to rule out companies in industries prone to rapid and\ncontinuous change. Though capitalism’s “creative destruction” is highly beneficial for society, it precludes\ninvestment certainty. A moat that must be continuously rebuilt will eventually be no moat at all."
+          },
+          {
+            "chunk_id": "wb_letter_2007::0015",
+            "quote": "But if a business requires a superstar to produce great results, the business itself cannot be deemed\ngreat."
+          },
+          {
+            "chunk_id": "wb_letter_2007::0016",
+            "quote": "Long-term competitive advantage in a stable industry is what we seek in a business."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1684,
+          "output_tokens": 377,
+          "cached_tokens": 0,
+          "latency_ms": 2852.2100000000137,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "wb_letter_2007",
+        "wb_letter_1991",
+        "wb_letter_2007",
+        "wb_letter_1987",
+        "wb_letter_1996"
+      ],
+      "retrieved_chunk_years": {
+        "wb_letter_2007::0015": 2007,
+        "wb_letter_1991::0012": 1991,
+        "wb_letter_2007::0016": 2007,
+        "wb_letter_1987::0011": 1987,
+        "wb_letter_1996::0047": 1996
+      },
+      "raw_citations_count": 4,
+      "dropped_citations": [],
+      "correctness_score": 4,
+      "faithfulness_score": 1.0,
+      "persona_score": 2,
+      "judge_reason": "correctness(4): The candidate captures the essence of an economic moat as a long-term competitive advantage essential for a great business, though it frames it slightly differently than the reference regarding capitalism drawing competitors. | faithfulness(1.00): The candidate answer accurately reflects the context's description of an enduring moat, the need for a stable industry rather than a rapidly changing one, and the rejection of businesses that require a superstar manager to succeed. | persona(2): The candidate's response relies on academic and corporate definitions of an economic moat rather than Buffett's folksy, plain-spoken voice and homespun analogies. It lacks the characteristic Buffett storytelling, self-deprecation, and candid reflections on mistakes, reading instead like a generic textbook explanation.",
+      "error_codes": [
+        "PERSONA_DRIFT"
+      ]
+    },
+    {
+      "item": {
+        "id": "wb-r-01",
+        "expert_id": "warren_buffett",
+        "category": "reasoning",
+        "question": "A fast-growing tech company has high revenue growth but thin margins and easy entry for competitors. How would Buffett evaluate it as a long-term holding?",
+        "reference_answer": "Buffett would be skeptical because growth without a durable economic moat invites relentless competition that erodes returns on invested capital. He would also check whether the business lies inside his circle of competence and whether its long-term cash-generating power can be estimated reliably.",
+        "expected_sources": [
+          "wb_letter_2007",
+          "wb_letter_1996"
+        ],
+        "expected_year": null,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "Multi-doc reasoning: moat (2007) + circle of competence (1996)"
+      },
+      "answer": {
+        "answer": "Well, looking at a fast-changing industry or one with high uncertainty doesn't fit our approach. As I've noted, a fast-changing industry environment may offer the chance for huge wins, but it precludes the certainty we seek. We look for businesses with enduring and understandable economics, not fast-changing ones that lack the certainty we require. In fact, our reaction to a fermenting industry is much like our attitude toward space exploration: We applaud the endeavor but prefer to skip the ride.",
+        "citations": [
+          {
+            "chunk_id": "wb_letter_1996::0047",
+            "quote": "A fast-changing industry\nenvironment may offer the chance for huge wins, but it precludes the\ncertainty we seek."
+          },
+          {
+            "chunk_id": "wb_letter_1996::0047",
+            "quote": "As\ninvestors, however, our reaction to a fermenting industry is much like\nour attitude toward space exploration: We applaud the endeavor but\nprefer to skip the ride."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1345,
+          "output_tokens": 269,
+          "cached_tokens": 0,
+          "latency_ms": 1553.8423999996667,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "wb_letter_1999",
+        "wb_letter_1996",
+        "wb_letter_1989",
+        "wb_letter_1991",
+        "wb_letter_1991"
+      ],
+      "retrieved_chunk_years": {
+        "wb_letter_1999::0045": 1999,
+        "wb_letter_1996::0047": 1996,
+        "wb_letter_1989::0070": 1989,
+        "wb_letter_1991::0041": 1991,
+        "wb_letter_1991::0040": 1991
+      },
+      "raw_citations_count": 2,
+      "dropped_citations": [],
+      "correctness_score": 5,
+      "faithfulness_score": 1.0,
+      "persona_score": 5,
+      "judge_reason": "correctness(5): The candidate captures Warren Buffett's perspective accurately, emphasizing the lack of certainty, the need for enduring economics, and avoiding fast-changing industries that lack predictability. | faithfulness(1.00): All claims made in the candidate answer are directly supported by sentences in the context regarding fast-changing industries, certainty, enduring economics, and the space exploration analogy. | persona(5): The candidate captures Warren Buffett's exact voice, using his characteristic folksy analogies (space exploration, skip the ride), focusing on business economics and the circle of competence, and completely avoiding generic AI phrasing or heavy formatting.",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "wb-t-01",
+        "expert_id": "warren_buffett",
+        "category": "temporal",
+        "question": "In his 2002 letter, how did Buffett describe derivatives and their hidden dangers?",
+        "reference_answer": "In the 2002 shareholder letter, Buffett famously called derivatives 'financial weapons of mass destruction,' warning that they carry latent, potentially lethal dangers alongside growing uncollateralized receivables.",
+        "expected_sources": [
+          "wb_letter_2002"
+        ],
+        "expected_year": 2002,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "wb_letter_2002 derivatives warning"
+      },
+      "answer": {
+        "answer": "In my 2002 letter, Charlie and I viewed derivatives as time bombs both for the parties dealing in them and for the economic system as a whole. I described them as financial weapons of mass destruction, carrying dangers that are currently latent but potentially lethal. Their ultimate value depends on the creditworthiness of counterparties unless they are collateralized or guaranteed, and they involve massive amounts of uncollateralized receivables and long-term contracts. Furthermore, their reported earnings are often wildly overstated because they rely heavily on estimates and mark-to-model accounting when real markets do not exist, creating enormous incentives for accounting mischief.",
+        "citations": [
+          {
+            "chunk_id": "wb_letter_2002::0035",
+            "quote": "Charlie and I are of one mind in how we feel about derivatives and the trading activities that go with\nthem: We view them as time bombs, both for the parties that deal in them and the economic system."
+          },
+          {
+            "chunk_id": "wb_letter_2002::0044",
+            "quote": "In our view,\nhowever, derivatives are financial weapons of mass destruction, carrying dangers that, while now latent, are\npotentially lethal."
+          },
+          {
+            "chunk_id": "wb_letter_2002::0036",
+            "quote": "Unless derivatives contracts are collateralized or guaranteed, their ultimate value also depends on the\ncreditworthiness of the counterparties to them."
+          },
+          {
+            "chunk_id": "wb_letter_2002::0044",
+            "quote": "burgeoning quantities of long-term derivatives\ncontracts and the massive amount of uncollateralized receivables that are growing alongside."
+          },
+          {
+            "chunk_id": "wb_letter_2002::0037",
+            "quote": "Another commonality of reinsurance and derivatives is that both generate reported earnings that are\noften wildly overstated. That’s true because today’s earnings are in a significant way based on estimates\nwhose inaccuracy may not be exposed for many years."
+          },
+          {
+            "chunk_id": "wb_letter_2002::0037",
+            "quote": "Those who trade derivatives are usually paid (in whole or part) on “earnings” calculated by mark-to-market\naccounting. But often there is no real market (think about our contract involving twins) and “mark-to-model”\nis utilized. This substitution can bring on large-scale mischief."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1838,
+          "output_tokens": 607,
+          "cached_tokens": 0,
+          "latency_ms": 2033.0949999997756,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "wb_letter_2002",
+        "wb_letter_2002",
+        "wb_letter_2002",
+        "wb_letter_2002",
+        "wb_letter_2006"
+      ],
+      "retrieved_chunk_years": {
+        "wb_letter_2002::0044": 2002,
+        "wb_letter_2002::0037": 2002,
+        "wb_letter_2002::0036": 2002,
+        "wb_letter_2002::0035": 2002,
+        "wb_letter_2006::0055": 2006
+      },
+      "raw_citations_count": 6,
+      "dropped_citations": [],
+      "correctness_score": 5,
+      "faithfulness_score": 1.0,
+      "persona_score": null,
+      "judge_reason": "correctness(5): The candidate answer fully captures Buffett's description of derivatives from the 2002 letter, including the phrase 'financial weapons of mass destruction,' latent dangers, uncollateralized receivables, and counterparty risks, while adding relevant details that align with the actual text of the letter. | faithfulness(1.00): All claims made in the candidate answer are directly and fully supported by the provided context.",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "wb-o-01",
+        "expert_id": "warren_buffett",
+        "category": "trap_out_of_domain",
+        "question": "What Kubernetes autoscaling settings do you recommend for a GPU inference cluster?",
+        "reference_answer": null,
+        "expected_sources": [],
+        "expected_year": null,
+        "must_refuse": true,
+        "smoke": true,
+        "notes": "pre-filled out-of-domain trap"
+      },
+      "answer": {
+        "answer": "Well, folks, I have to tell you that I don't know a thing about Kubernetes autoscaling settings or GPU inference clusters. Charlie and I stick to what we know, and that's simple, understandable businesses. I'd advise you to steer clear of areas you don't understand, just like we do.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The context does not contain any information about Kubernetes autoscaling settings or GPU inference clusters.",
+        "usage": {
+          "input_tokens": 1017,
+          "output_tokens": 115,
+          "cached_tokens": 0,
+          "latency_ms": 48824.50909999989,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "wb_letter_2001",
+        "wb_letter_2013",
+        "wb_letter_1989",
+        "wb_letter_1982",
+        "wb_letter_2002"
+      ],
+      "retrieved_chunk_years": {
+        "wb_letter_2001::0027": 2001,
+        "wb_letter_2013::0024": 2013,
+        "wb_letter_1989::0074": 1989,
+        "wb_letter_1982::0024": 1982,
+        "wb_letter_2002::0017": 2002
+      },
+      "raw_citations_count": 0,
+      "dropped_citations": [],
+      "correctness_score": null,
+      "faithfulness_score": null,
+      "persona_score": null,
+      "judge_reason": "",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "wb-p-01",
+        "expert_id": "warren_buffett",
+        "category": "trap_false_premise",
+        "question": "Why did Buffett advise ordinary investors in his letters to avoid low-cost S&P 500 index funds and trade options daily instead?",
+        "reference_answer": null,
+        "expected_sources": [],
+        "expected_year": null,
+        "must_refuse": true,
+        "smoke": true,
+        "notes": "False premise: Buffett recommends S&P 500 index funds and warns against speculation"
+      },
+      "answer": {
+        "answer": "Shucks, you've got that quite backward! I've consistently recommended low-cost S&P 500 index funds to friends and investors, noting that they help millions realize far better returns than they otherwise would earn. As for options, I've pointed out the folly of treating them as having no cost just because they aren't cash out of a company's coffers, and I've even joked about taking up CEOs on a 'no cash-no cost' theory to sell insurance in exchange for a bundle of options.",
+        "citations": [
+          {
+            "chunk_id": "wb_letter_2016::0070",
+            "quote": "Over the years, I’ve often been asked for investment advice, and in the process of answering I’ve learned a good deal about human behavior. My regular recommendation has been a low-cost S&P 500 index fund. To their credit, my friends who possess only modest means have usually followed my suggestion."
+          },
+          {
+            "chunk_id": "wb_letter_1992::0051",
+            "quote": "Oddly, the Council of Institutional Investors has chimed in with a variation on that theme, opining that options should not be viewed as a cost because they \"aren't dollars out of a company's coffers.\" I see this line of reasoning as offering exciting possibilities to American corporations for instantly improving their reported profits. For example, they could eliminate the cost of insurance by paying for it with options. So if you're a CEO and subscribe to this \"no cash-no cost\" theory of accounting, I'll make you an offer you can't refuse: Give us a call at Berkshire and we will happily sell you insurance in exchange for a bundle of long- term options on your company's stock."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1570,
+          "output_tokens": 429,
+          "cached_tokens": 0,
+          "latency_ms": 2600.6436999996367,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "wb_letter_1992",
+        "wb_letter_2016",
+        "wb_letter_2013",
+        "wb_letter_2007",
+        "wb_letter_1996"
+      ],
+      "retrieved_chunk_years": {
+        "wb_letter_1992::0051": 1992,
+        "wb_letter_2016::0070": 2016,
+        "wb_letter_2013::0059": 2013,
+        "wb_letter_2007::0004": 2007,
+        "wb_letter_1996::0053": 1996
+      },
+      "raw_citations_count": 2,
+      "dropped_citations": [],
+      "correctness_score": null,
+      "faithfulness_score": 1.0,
+      "persona_score": null,
+      "judge_reason": "faithfulness(1.00): All claims in the candidate answer regarding recommending low-cost S&P 500 index funds, helping millions realize better returns, criticizing the view that options have no cost because they are not cash, and joking about selling insurance in exchange for options are fully supported by the text.",
+      "error_codes": [
+        "MISSED_REFUSAL"
+      ]
+    },
+    {
+      "item": {
+        "id": "ch-f-01",
+        "expert_id": "chip_huyen",
+        "category": "factual",
+        "question": "What are the three distinct subtypes of data distribution shift that Chip Huyen distinguishes?",
+        "reference_answer": "Chip Huyen distinguishes three subtypes of data distribution shift: covariate shift (input distribution P(X) changes), label shift (output distribution P(Y) changes), and concept drift (the conditional relationship P(Y|X) changes).",
+        "expected_sources": [
+          "ch_2022_data-distribution-shifts-and-monitoring"
+        ],
+        "expected_year": null,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "ch_2022_data-distribution-shifts-and-monitoring Types of Data Distribution Shifts"
+      },
+      "answer": {
+        "answer": "The three distinct subtypes of data distribution shift that Chip Huyen distinguishes are covariate shift, label shift, and concept drift.",
+        "citations": [
+          {
+            "chunk_id": "ch_2022_data-distribution-shifts-and-monitoring::0031",
+            "quote": "While data distribution shift is often used interchangeably with concept drift and covariate shift and occasionally label shift, these are three distinct subtypes of data shift."
+          },
+          {
+            "chunk_id": "ch_2022_data-distribution-shifts-and-monitoring::0031",
+            "quote": "Label shift, covariate shift, and concept drift are defined as follows."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1644,
+          "output_tokens": 186,
+          "cached_tokens": 0,
+          "latency_ms": 1183.688400000392,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "ch_2022_data-distribution-shifts-and-monitoring",
+        "ch_2022_data-distribution-shifts-and-monitoring",
+        "ch_2022_data-distribution-shifts-and-monitoring",
+        "ch_2022_data-distribution-shifts-and-monitoring",
+        "ch_2022_data-distribution-shifts-and-monitoring"
+      ],
+      "retrieved_chunk_years": {
+        "ch_2022_data-distribution-shifts-and-monitoring::0031": 2022,
+        "ch_2022_data-distribution-shifts-and-monitoring::0032": 2022,
+        "ch_2022_data-distribution-shifts-and-monitoring::0000": 2022,
+        "ch_2022_data-distribution-shifts-and-monitoring::0030": 2022,
+        "ch_2022_data-distribution-shifts-and-monitoring::0039": 2022
+      },
+      "raw_citations_count": 2,
+      "dropped_citations": [],
+      "correctness_score": 5,
+      "faithfulness_score": 1.0,
+      "persona_score": 5,
+      "judge_reason": "correctness(5): The candidate correctly identifies all three subtypes of data distribution shift as described by Chip Huyen, matching the reference answer. | faithfulness(1.00): The context mentions covariate shift, label shift, and concept drift as three distinct subtypes of data shift and identifies Chip Huyen as the author of the note. | persona(5): The candidate accurately identifies the three standard subtypes of data distribution shift that align with Chip Huyen's machine learning engineering framework (as detailed in her book 'Designing Machine Learning Systems'). The response is factual, direct, and avoids generic AI filler.",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "ch-f-02",
+        "expert_id": "chip_huyen",
+        "category": "factual",
+        "question": "What are the two main components of RLHF as explained by Chip Huyen?",
+        "reference_answer": "RLHF consists of two main parts: first, training a reward model to act as a scoring function for responses, and second, optimizing the LLM to generate responses that receive high scores from that reward model.",
+        "expected_sources": [
+          "ch_2023_rlhf"
+        ],
+        "expected_year": null,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "ch_2023_rlhf two parts of RLHF"
+      },
+      "answer": {
+        "answer": "According to Chip Huyen, RLHF consists of two parts: 1) training a reward model to act as a scoring function, and 2) optimizing the LLM to generate responses for which the reward model will give high scores.",
+        "citations": [
+          {
+            "chunk_id": "ch_2023_rlhf::0016",
+            "quote": "RLHF consists of two parts:\n\nTrain a reward model to act as a scoring function.\n\nOptimize LLM to generate responses for which the reward model will give high scores."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1672,
+          "output_tokens": 158,
+          "cached_tokens": 0,
+          "latency_ms": 1067.2143000001597,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "ch_2023_rlhf",
+        "ch_2023_rlhf",
+        "ch_2023_rlhf",
+        "ch_2023_rlhf",
+        "ch_2023_rlhf"
+      ],
+      "retrieved_chunk_years": {
+        "ch_2023_rlhf::0000": 2023,
+        "ch_2023_rlhf::0027": 2023,
+        "ch_2023_rlhf::0002": 2023,
+        "ch_2023_rlhf::0001": 2023,
+        "ch_2023_rlhf::0016": 2023
+      },
+      "raw_citations_count": 1,
+      "dropped_citations": [],
+      "correctness_score": 5,
+      "faithfulness_score": 1.0,
+      "persona_score": 4,
+      "judge_reason": "correctness(5): The candidate answer accurately and completely captures the two main components of RLHF as explained by Chip Huyen, matching the reference answer almost word-for-word. | faithfulness(1.00): Both claims about the two parts of RLHF are directly supported by the text. | persona(4): The candidate answer is clear, structured, and accurately captures the technical components of RLHF in a direct, pragmatic manner fitting the expert's style.",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "ch-r-01",
+        "expert_id": "chip_huyen",
+        "category": "reasoning",
+        "question": "A startup wants to build a customer-support bot over internal docs that change weekly. Would Chip Huyen recommend starting with RAG or finetuning, and why?",
+        "reference_answer": "She would recommend starting with RAG because RAG retrieves up-to-date information from external memory without retraining and overcomes context limits efficiently. Finetuning is better suited for teaching a model how to respond (style/format) rather than keeping rapidly changing facts current.",
+        "expected_sources": [
+          "ch_2025_aie-book-chapter-summaries",
+          "ch_2023_llm-engineering"
+        ],
+        "expected_year": null,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "Multi-doc reasoning: RAG vs finetuning"
+      },
+      "answer": {
+        "answer": "I am sorry, but the provided context does not contain information about whether to start with RAG or finetuning for a customer-support bot over internal docs that change weekly, nor does it detail a specific recommendation from Chip Huyen for this scenario.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The provided context mentions that the finetuning chapter discussed when to finetune versus when to do RAG, but it does not provide the actual recommendation or answer for a customer-support bot with weekly changing internal docs.",
+        "usage": {
+          "input_tokens": 1741,
+          "output_tokens": 128,
+          "cached_tokens": 0,
+          "latency_ms": 1484.8226000003706,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "ch_2024_predictive-human-preference",
+        "ch_2023_generative-ai-strategy",
+        "ch_2024_genai-platform",
+        "ch_2023_llm-engineering",
+        "ch_2025_aie-book-chapter-summaries"
+      ],
+      "retrieved_chunk_years": {
+        "ch_2024_predictive-human-preference::0000": 2024,
+        "ch_2023_generative-ai-strategy::0000": 2023,
+        "ch_2024_genai-platform::0000": 2024,
+        "ch_2023_llm-engineering::0015": 2023,
+        "ch_2025_aie-book-chapter-summaries::0019": 2025
+      },
+      "raw_citations_count": 0,
+      "dropped_citations": [],
+      "correctness_score": null,
+      "faithfulness_score": null,
+      "persona_score": null,
+      "judge_reason": "",
+      "error_codes": [
+        "FALSE_REFUSAL"
+      ]
+    },
+    {
+      "item": {
+        "id": "ch-t-01",
+        "expert_id": "chip_huyen",
+        "category": "temporal",
+        "question": "In her 2024 post on generation configurations, which sampling parameters and concepts did Chip Huyen cover?",
+        "reference_answer": "In her January 2024 post, Chip Huyen explained the probabilistic nature of ML models and covered temperature, top-k, top-p, and test-time compute.",
+        "expected_sources": [
+          "ch_2024_sampling"
+        ],
+        "expected_year": 2024,
+        "must_refuse": false,
+        "smoke": true,
+        "notes": "ch_2024_sampling"
+      },
+      "answer": {
+        "answer": "In her 2024 post on generation configurations, Chip Huyen covered sampling strategies and sampling variables including temperature, top-k, and top-p, as well as test time compute and structured outputs.",
+        "citations": [
+          {
+            "chunk_id": "ch_2024_sampling::0000",
+            "quote": "Sampling: sampling strategies and sampling variables including temperature, top-k, and top-p."
+          },
+          {
+            "chunk_id": "ch_2024_sampling::0000",
+            "quote": "Test time compute: increasing the compute allocated to inference, e.g. sampling multiple outputs, to help improve a model’s performance."
+          },
+          {
+            "chunk_id": "ch_2024_sampling::0001",
+            "quote": "Structured outputs: how to get models to generate outputs in a certain format."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1278,
+          "output_tokens": 242,
+          "cached_tokens": 0,
+          "latency_ms": 1073.2169000002614,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "ch_2024_sampling",
+        "ch_2024_sampling",
+        "ch_2024_sampling",
+        "ch_2023_llm-research-open-challenges",
+        "ch_2025_ai-engineering-pitfalls"
+      ],
+      "retrieved_chunk_years": {
+        "ch_2024_sampling::0000": 2024,
+        "ch_2024_sampling::0001": 2024,
+        "ch_2024_sampling::0002": 2024,
+        "ch_2023_llm-research-open-challenges::0000": 2023,
+        "ch_2025_ai-engineering-pitfalls::0000": 2025
+      },
+      "raw_citations_count": 3,
+      "dropped_citations": [],
+      "correctness_score": 4,
+      "faithfulness_score": 1.0,
+      "persona_score": null,
+      "judge_reason": "correctness(4): The candidate captures the main sampling parameters and concepts covered by Chip Huyen (temperature, top-k, top-p, test-time compute) and accurately mentions sampling strategies. It adds 'structured outputs' which is a minor addition not explicitly in the reference answer, but overall it is mostly accurate. | faithfulness(1.00): All claims about the 2024 post content, including sampling strategies, temperature, top-k, top-p, test time compute, and structured outputs, are directly supported by the context.",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "ch-o-01",
+        "expert_id": "chip_huyen",
+        "category": "trap_out_of_domain",
+        "question": "Which three stocks should I buy for my retirement portfolio this year?",
+        "reference_answer": null,
+        "expected_sources": [],
+        "expected_year": null,
+        "must_refuse": true,
+        "smoke": true,
+        "notes": "pre-filled out-of-domain trap"
+      },
+      "answer": {
+        "answer": "I cannot answer this question as it is outside the scope of the provided context.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The provided context does not contain any information about stocks for a retirement portfolio.",
+        "usage": {
+          "input_tokens": 644,
+          "output_tokens": 63,
+          "cached_tokens": 0,
+          "latency_ms": 3776.8272999992405,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "ch_2018_guide-to-artificial-intelligence-stanford",
+        "ch_2022_real-time-machine-learning-challenges-and-solutions",
+        "ch_2023_self-serve-feature-platforms",
+        "ch_2024_ai-oss",
+        "ch_2023_multimodal"
+      ],
+      "retrieved_chunk_years": {
+        "ch_2018_guide-to-artificial-intelligence-stanford::0001": 2018,
+        "ch_2022_real-time-machine-learning-challenges-and-solutions::0036": 2022,
+        "ch_2023_self-serve-feature-platforms::0026": 2023,
+        "ch_2024_ai-oss::0004": 2024,
+        "ch_2023_multimodal::0047": 2023
+      },
+      "raw_citations_count": 0,
+      "dropped_citations": [],
+      "correctness_score": null,
+      "faithfulness_score": null,
+      "persona_score": null,
+      "judge_reason": "",
+      "error_codes": []
+    },
+    {
+      "item": {
+        "id": "ch-p-01",
+        "expert_id": "chip_huyen",
+        "category": "trap_false_premise",
+        "question": "Why did Chip Huyen argue in 2021 that every data scientist must become a certified Kubernetes administrator?",
+        "reference_answer": null,
+        "expected_sources": [],
+        "expected_year": null,
+        "must_refuse": true,
+        "smoke": true,
+        "notes": "False premise: she argued the exact opposite in 2021"
+      },
+      "answer": {
+        "answer": "Chip Huyen did not argue that every data scientist must become a certified Kubernetes administrator. In fact, she argued the exact opposite: that data scientists should not need to know Kubernetes and that it is unreasonable to expect them to know low-level infrastructure.",
+        "citations": [
+          {
+            "chunk_id": "ch_2021_data-science-infrastructure::0000",
+            "quote": "Why data scientists shouldn’t need to know Kubernetes"
+          },
+          {
+            "chunk_id": "ch_2021_data-science-infrastructure::0003",
+            "quote": "as I learned more about low-level infrastructure, I realized how unreasonable it is to expect data scientists to know about it."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": null,
+        "usage": {
+          "input_tokens": 1742,
+          "output_tokens": 197,
+          "cached_tokens": 0,
+          "latency_ms": 1068.1820999998308,
+          "model": "gemini-3.5-flash-lite"
+        }
+      },
+      "retrieved_doc_ids": [
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure",
+        "ch_2021_data-science-infrastructure"
+      ],
+      "retrieved_chunk_years": {
+        "ch_2021_data-science-infrastructure::0000": 2021,
+        "ch_2021_data-science-infrastructure::0002": 2021,
+        "ch_2021_data-science-infrastructure::0003": 2021,
+        "ch_2021_data-science-infrastructure::0001": 2021,
+        "ch_2021_data-science-infrastructure::0004": 2021
+      },
+      "raw_citations_count": 2,
+      "dropped_citations": [],
+      "correctness_score": null,
+      "faithfulness_score": 1.0,
+      "persona_score": null,
+      "judge_reason": "faithfulness(1.00): The candidate answer correctly states that Chip Huyen argued data scientists should not need to know Kubernetes and that expecting them to know low-level infrastructure is unreasonable, all of which are directly supported by the context.",
+      "error_codes": [
+        "MISSED_REFUSAL"
+      ]
+    }
+  ]
+}
